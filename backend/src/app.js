@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const bodyParser = require('body-parser');
 const router = require('./router');
 const fs = require("fs");
 const path = require("path");
@@ -235,7 +236,7 @@ app.get("/expedicao/embarques", async (req, res) => {
 
         await page.waitForSelector('input[name="PERIODO_FINAL"]', { delay: 50, timeout: 10000 });
         await page.click('input[name="PERIODO_FINAL"]', { clickCount: 3 });
-        await page.type('input[name="PERIODO_FINAL"]', formatar(dataFinal),  { delay: 100 });
+        await page.type('input[name="PERIODO_FINAL"]', formatar(dataFinal), { delay: 100 });
 
         // 3. Clicar no botão submit do filtro
         console.log("Aplicando filtro...");
@@ -284,6 +285,42 @@ app.get("/expedicao/embarques", async (req, res) => {
         await browser.close();
         return res.status(500).json({ erro: "Falha ao coletar embarques", detalhe: e.message });
     }
+});
+
+
+// Conexão com o banco
+//const db = mysql.createConnection({
+  //  host: 'localhost',
+   // user: 'root',
+   // password: '',
+   // database: 'cd_nicolini'
+//});
+// verifica a conexao com o banco de dados
+//db.connect(err => {
+  //  if (err) throw err;
+    //console.log('Conectado ao MySQL!');
+//});
+
+// Rota principal
+app.get('/embarcados', (req, res) => {
+    res.sendFile(path.join(frontendPath, "shipped.html"));
+});
+
+// Rota de filtro
+app.post('/filtrar', (req, res) => {
+    const { dataInicial, dataFinal } = req.body;
+
+    const query = `
+    SELECT * FROM mobpaletes
+    WHERE CodPalete LIKE '2%'
+    and CHAR_LENGTH(CodPalete) = 9
+    and DataCriacao BETWEEN ? AND ?
+  `;
+
+    db.query(query, [dataInicial, dataFinal], (err, results) => {
+        if (err) throw err;
+        res.json(results);
+    });
 });
 
 

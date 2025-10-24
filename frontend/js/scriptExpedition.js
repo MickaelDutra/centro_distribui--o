@@ -316,7 +316,7 @@ function atualizarGrafico() {
             })
 
             const horaEstimativa = tempoComPausas.toTimeString().slice(0, 5)
-            document.getElementById("previsaoSaida").innerText = `Previsão de saída: ${horaEstimativa}`
+            document.getElementById("previsaoSaida").innerText = `Previsão de Término da separação: ${horaEstimativa}`
 
             // se passar do fim do turno, calcula atraso
             if (tempoComPausas > fimTurno) {

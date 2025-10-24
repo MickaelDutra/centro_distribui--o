@@ -1,8 +1,8 @@
 
 const aniversariantes = [
-    { nome: "Teste", data: "03/09" },
-    { nome: "Teste 2", data: "12/09" },
-    { nome: "Teste 3", data: "27/09" }
+    { nome: "Joâo dos Santos", data: "03/09" },
+    { nome: "Eduardo Saraiva", data: "12/09" },
+    { nome: "Roberto", data: "27/09" }
 ];
 
 const lista = document.getElementById("listaAniversariantes");
